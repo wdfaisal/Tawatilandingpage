@@ -362,7 +362,7 @@ export const ar: Dictionary = {
       soonLabel: "قريبًا على App Store",
       soonHint: "سيُضاف رابط التحميل عند نشر التطبيق",
     },
-    demoNote: "شاشات توضيحية من تصميم التطبيق — المحتوى المعروض للعرض فقط.",
+    demoNote: "لقطات حقيقية من تطبيق تواتي.",
     phones: {
       home: {
         greeting: "أهلًا بك في تواتي",

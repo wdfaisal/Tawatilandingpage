@@ -33,6 +33,9 @@ export const images = {
   official2: { src: "/images/tawati-official-2.webp", width: 1920, height: 1200 },
   official3: { src: "/images/tawati-official-3.webp", width: 1920, height: 1200 },
   official4: { src: "/images/tawati-official-4.webp", width: 1920, height: 1200 },
+  appHome: { src: "/images/app/app-home.webp", width: 820, height: 1831 },
+  appSplash: { src: "/images/app/app-splash.webp", width: 820, height: 1795 },
+  appCampaign: { src: "/images/app/app-campaign.webp", width: 820, height: 1831 },
 } as const;
 
 export type ImageKey = keyof typeof images;

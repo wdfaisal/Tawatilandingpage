@@ -480,10 +480,21 @@ html[lang="en"] .hero-word {
 /* The side tracks are equal, so the auto-width pill column stays exactly on
    the screen centre while the words hug it from both sides. Logical
    justify-self values keep the Arabic RTL and English LTR versions mirrored. */
+.hero-words {
+  display: contents;
+}
 .hero-word-start {
+  grid-column: 1;
+  grid-row: 1;
   justify-self: end;
 }
+.hero-pill {
+  grid-column: 2;
+  grid-row: 1;
+}
 .hero-word-end {
+  grid-column: 3;
+  grid-row: 1;
   justify-self: start;
 }
 /* Arabic spacing polish. Kashidas inside the dictionary word parts elongate
@@ -707,7 +718,7 @@ html[lang="en"] .hero-title {
 /* Phones / small tablets: the lockup stacks — word above, pill opens vertically */
 @media (max-width: 860px) {
   .hero {
-    --fs: min(26vw, 6.9rem);
+    --fs: min(23vw, 6.9rem);
     min-height: 100vh;
     min-height: 100svh;
   }
@@ -729,31 +740,32 @@ html[lang="en"] .hero-title {
     font-size: 12px;
     padding: 0.34rem 0.85rem;
   }
+  /* Phones: the whole word sits on one row and the pill opens beneath it
+     (never between the word parts). */
   .hero-lockup {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: calc(var(--fs) * 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0;
+    row-gap: calc(var(--fs) * 0.1);
     width: 100%;
+  }
+  .hero-words {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0;
+    max-width: 100%;
   }
   .hero-word {
     padding-bottom: 0;
   }
-  /* Stacked layout: both word parts centre over the pill, which stays on the
-     exact horizontal centre of the screen. */
-  .hero-word-start,
-  .hero-word-end {
-    justify-self: center;
-  }
-  html[lang="ar"] .hero-word-start {
-    /* Stacked layout: the waw's descender hangs ~0.135em below the line box
-       while the alif starts ~0.014em inside its own box. These stacked-only
-       margins balance the optical ink gap above and below the pill at every
-       animated row-gap value without changing the horizontal centring. */
-    margin-block-end: 0.115em;
+  .hero-word-start {
+    margin-block: 0;
   }
   html[lang="ar"] .hero-word-end {
-    margin-inline-start: 0;
-    margin-block-start: -0.035em;
+    margin: 0;
   }
   .hero-pill {
     width: 100%;

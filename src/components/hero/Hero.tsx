@@ -13,6 +13,8 @@ interface HeroProps {
 }
 
 const DURATION = 2100;
+/** Extra hold before the intro starts opening the pill ("egg"). */
+const INTRO_START_DELAY = 900;
 const PHONE_QUERY = "(max-width: 860px)";
 /** Fixed WAAPI parts of the reference intro; mirrors the CSS defaults. */
 const PILL_RATIO_W = 3.2;
@@ -82,21 +84,24 @@ export function Hero({ dict }: HeroProps) {
           ],
     );
 
-    // 2. The word / pill lockup breathes apart.
+    // 2. The word / pill lockup breathes apart. On phones the whole word sits
+    //    above the pill, so only the row gap opens; on desktop the column gap
+    //    between the two word parts and the pill opens.
+    const gapProp = phone ? "rowGap" : "columnGap";
     add(
       lockup,
       phone
         ? [
-            { gap: "0.03em" },
-            { gap: "0.03em", offset: 0.14, easing: "cubic-bezier(0.45,0,0.3,1)" },
-            { gap: "0.07em", offset: 0.58, easing: "cubic-bezier(0.4,0,0.2,1)" },
-            { gap: "0.1em" },
+            { [gapProp]: "0.03em" },
+            { [gapProp]: "0.03em", offset: 0.14, easing: "cubic-bezier(0.45,0,0.3,1)" },
+            { [gapProp]: "0.07em", offset: 0.58, easing: "cubic-bezier(0.4,0,0.2,1)" },
+            { [gapProp]: "0.1em" },
           ]
         : [
-            { gap: "0.026em" },
-            { gap: "0.026em", offset: 0.14, easing: "cubic-bezier(0.45,0,0.3,1)" },
-            { gap: "0.05em", offset: 0.58, easing: "cubic-bezier(0.4,0,0.2,1)" },
-            { gap: "0.085em" },
+            { [gapProp]: "0.026em" },
+            { [gapProp]: "0.026em", offset: 0.14, easing: "cubic-bezier(0.45,0,0.3,1)" },
+            { [gapProp]: "0.05em", offset: 0.58, easing: "cubic-bezier(0.4,0,0.2,1)" },
+            { [gapProp]: "0.085em" },
           ],
     );
 
@@ -213,7 +218,7 @@ export function Hero({ dict }: HeroProps) {
     const begin = () => {
       if (cancelled || settled) return;
       animsRef.current.forEach((anim) => anim.cancel());
-      const list = runIntro(240);
+      const list = runIntro(INTRO_START_DELAY);
       animsRef.current = list;
       const first = list[0];
       if (!first) {
@@ -275,7 +280,7 @@ export function Hero({ dict }: HeroProps) {
         back.forEach((anim) => anim.cancel());
         // Flush styles so the forward animation starts from the hairline state.
         void root.offsetWidth;
-        const forward = runIntro(160);
+        const forward = runIntro(INTRO_START_DELAY - 200);
         animsRef.current = forward;
         forward[0]?.finished
           .then(() => {
@@ -303,11 +308,16 @@ export function Hero({ dict }: HeroProps) {
           </p>
 
           <div ref={lockupRef} className="hero-lockup">
-            {/* "تو" + pill + "اتي": the pill sits exactly between the waw and
-                the alif, and the grid keeps it centred on the screen. */}
-            <span className="hero-word hero-word-start" aria-hidden="true">
-              {dict.hero.wordParts[0]}
-            </span>
+            {/* Desktop: "تو" + pill + "اتي". Phones: the whole word sits on
+                one row and the pill opens directly below it. */}
+            <div className="hero-words">
+              <span className="hero-word hero-word-start" aria-hidden="true">
+                {dict.hero.wordParts[0]}
+              </span>
+              <span className="hero-word hero-word-end" aria-hidden="true">
+                {dict.hero.wordParts[1]}
+              </span>
+            </div>
             <div ref={pillRef} className="hero-pill">
               <div className="hero-pill-media" role="img" aria-label={dict.hero.sceneNote}>
                 {/* Static photograph — no WebGL scene. The pill starts as a hairline
@@ -347,9 +357,6 @@ export function Hero({ dict }: HeroProps) {
                 </button>
               </div>
             </div>
-            <span className="hero-word hero-word-end" aria-hidden="true">
-              {dict.hero.wordParts[1]}
-            </span>
           </div>
 
           <div className="hero-copy">

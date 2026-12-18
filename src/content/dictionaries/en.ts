@@ -356,7 +356,7 @@ export const en: Dictionary = {
       soonLabel: "Coming soon on the App Store",
       soonHint: "The download link will be added when the app is published",
     },
-    demoNote: "Illustrative app screens — content shown for demonstration only.",
+    demoNote: "Real screenshots from the TAWATI app.",
     phones: {
       home: {
         greeting: "Welcome to TAWATI",
