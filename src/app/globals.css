@@ -748,7 +748,7 @@ html[lang="en"] .hero-title {
     align-items: center;
     justify-content: center;
     column-gap: 0;
-    row-gap: calc(var(--fs) * 0.1);
+    row-gap: calc(var(--fs) * 0.26);
     width: 100%;
   }
   .hero-words {
@@ -759,7 +759,7 @@ html[lang="en"] .hero-title {
     max-width: 100%;
   }
   .hero-word {
-    padding-bottom: 0;
+    padding-bottom: 0.08em;
   }
   .hero-word-start {
     margin-block: 0;

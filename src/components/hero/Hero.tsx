@@ -92,10 +92,10 @@ export function Hero({ dict }: HeroProps) {
       lockup,
       phone
         ? [
-            { [gapProp]: "0.03em" },
-            { [gapProp]: "0.03em", offset: 0.14, easing: "cubic-bezier(0.45,0,0.3,1)" },
-            { [gapProp]: "0.07em", offset: 0.58, easing: "cubic-bezier(0.4,0,0.2,1)" },
             { [gapProp]: "0.1em" },
+            { [gapProp]: "0.1em", offset: 0.14, easing: "cubic-bezier(0.45,0,0.3,1)" },
+            { [gapProp]: "0.18em", offset: 0.58, easing: "cubic-bezier(0.4,0,0.2,1)" },
+            { [gapProp]: "0.26em" },
           ]
         : [
             { [gapProp]: "0.026em" },
